@@ -1,0 +1,34 @@
+name: CI/CD Landing
+on:
+  push:
+    branches: [ "main" ]
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  mi-ci-cd:
+    # Desplegar el runner
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.10
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Construir la imagen
+        run: docker build -t ghcr.io/romel811/ci-cd-cuarto-b:1.0.0 .
+
+      - name: Login hacia GitHub Container Registry
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+
+      - name: Subir la imagen
+        run: docker push ghcr.io/romel811/ci-cd-cuarto-b:1.0.0
