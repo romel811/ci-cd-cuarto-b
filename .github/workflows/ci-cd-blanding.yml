@@ -1,0 +1,34 @@
+name: Python application landing 
+
+on:
+  push:
+    branches: [ "main" ]
+  
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+mi-ci-cd:
+#desplegar el runner
+  build:
+
+    runs-on: ubuntu-latest
+    #instalar y configurar 
+
+    steps:
+    - uses: actions/checkout@v4
+    - name: Set up Python 3.10
+      uses: actions/setup-python@v3
+      with:
+        python-version: "3.10"
+    - name: Install dependencies
+      run: |
+        pip install -r requirements.txt;
+    - name: construir la imagen 
+      run: docker build -t ghr.io/romel811/ci-cd-cuarto-b:1.0.0.
+    - name: login hacia giithub container registry
+      run: echo "${{secrets.GITHUB_TOKEN}}" docker login ghcr.io -u ${{github.act}}
+      name: subir la imagen
+      run: docker push ghr.io/romel811/ci-cd-cuarto-b:1.0.0.

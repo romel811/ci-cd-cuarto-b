@@ -3,7 +3,7 @@ from flask import Flask, jsonify
 app = Flask(__name__)
 
 @app.route('/')
-def home():
+def home(): 
     return jsonify({
         "status": "online",
         "mensaje": "API con Flask corriendo en el puerto 5000 dentro de Docker"
